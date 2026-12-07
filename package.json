@@ -24,7 +24,9 @@
     "migration:orders:generate": "npm run typeorm -- migration:generate -d apps/orders/src/data-source.ts apps/orders/src/migrations/$npm_config_name",
     "migration:orders:run": "npm run typeorm -- migration:run -d apps/orders/src/data-source.ts",
     "migration:catalog:generate": "npm run typeorm -- migration:generate -d apps/catalog/src/data-source.ts apps/catalog/src/migrations/$npm_config_name",
-    "migration:catalog:run": "npm run typeorm -- migration:run -d apps/catalog/src/data-source.ts"
+    "migration:catalog:run": "npm run typeorm -- migration:run -d apps/catalog/src/data-source.ts",
+    "migration:users:generate": "npm run typeorm -- migration:generate -d apps/users/src/data-source.ts apps/users/src/migrations/$npm_config_name",
+    "migration:users:run": "npm run typeorm -- migration:run -d apps/users/src/data-source.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

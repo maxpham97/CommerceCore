@@ -60,6 +60,9 @@
       "path": "./apps/catalog/tsconfig.app.json"
     },
     {
+      "path": "./apps/users/tsconfig.app.json"
+    },
+    {
       "path": "./tsconfig.spec.json"
     }
   ]
