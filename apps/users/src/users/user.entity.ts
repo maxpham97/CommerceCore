@@ -1,5 +1,12 @@
 import type { Relation } from 'typeorm';
-import { Column, CreateDateColumn, Entity, OneToMany, PrimaryColumn, UpdateDateColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  OneToMany,
+  PrimaryColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import { Address } from './address.entity.js';
 
 export enum UserRole {
@@ -20,9 +27,6 @@ export class User {
 
   @Column({ type: 'varchar', nullable: true })
   phone: string | null;
-
-  @Column({ type: 'enum', enum: UserRole, default: UserRole.CUSTOMER })
-  role: UserRole;
 
   @OneToMany(() => Address, (a) => a.user)
   addresses: Relation<Address[]>;

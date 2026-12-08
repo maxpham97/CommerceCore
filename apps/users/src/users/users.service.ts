@@ -9,6 +9,7 @@ import { DataSource, Repository } from 'typeorm';
 import { Address } from './address.entity.js';
 import { CreateAddressDto } from './dto/create-address.dto.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
+import { EnsureUserDto } from './dto/ensure-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { User } from './user.entity.js';
 
@@ -67,5 +68,28 @@ export class UsersService {
   async listAddresses(userId: string) {
     await this.findOne(userId);
     return this.addresses.find({ where: { userId } });
+  }
+
+  async ensure(dto: EnsureUserDto) {
+    const existing = this.users.findOne({
+      where: { id: dto.id },
+      relations: { addresses: true },
+    });
+
+    if (existing) return existing;
+
+    await this.users
+      .createQueryBuilder()
+      .insert()
+      .values({
+        id: dto.id,
+        email: dto.email,
+        fullName: dto.fullName,
+        phone: null,
+      })
+      .orIgnore()
+      .execute();
+
+    return this.findOne(dto.id);
   }
 }

@@ -1,14 +1,15 @@
 import {
-    Body,
-    Controller,
-    Get,
-    Param,
-    ParseUUIDPipe,
-    Patch,
-    Post,
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
 } from '@nestjs/common';
 import { CreateAddressDto } from './dto/create-address.dto.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
+import { EnsureUserDto } from './dto/ensure-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UsersService } from './users.service.js';
 
@@ -42,5 +43,10 @@ export class UsersController {
   @Get(':id/addresses')
   listAddresses(@Param('id', ParseUUIDPipe) id: string) {
     return this.users.listAddresses(id);
+  }
+
+  @Post('ensure')
+  ensure(@Body() dto: EnsureUserDto) {
+    return this.users.ensure(dto);
   }
 }
