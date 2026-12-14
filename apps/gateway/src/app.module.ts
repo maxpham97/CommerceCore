@@ -1,10 +1,17 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { ConfigModule } from '@nestjs/config';
+import { PassportModule } from '@nestjs/passport';
+import { JwtStrategy } from './auth/jwt.strategy.js';
+import { CatalogController } from './catalog/catalog.controller.js';
+import { MeController } from './me/me.controller.js';
+import { ProxyService } from './proxy/proxy.service.js';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env' }),
+    PassportModule,
+  ],
+  controllers: [CatalogController, MeController],
+  providers: [JwtStrategy, ProxyService],
 })
 export class AppModule {}
